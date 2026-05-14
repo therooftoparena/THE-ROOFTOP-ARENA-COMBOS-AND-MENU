@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Rooftop Arena Menu</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #080808;
+      color: #fff;
+    }
+    header {
+      text-align: center;
+      padding: 35px 15px;
+      background: linear-gradient(135deg, #111, #261400);
+      border-bottom: 3px solid #f5a400;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 42px;
+      color: #ffb000;
+      letter-spacing: 2px;
+    }
+    header p {
+      margin: 8px 0 0;
+      color: #eee;
+      font-size: 18px;
+    }
+    .hero-offer {
+      background: #ffb000;
+      color: #111;
+      padding: 12px;
+      text-align: center;
+      font-weight: bold;
+    }
+    .container {
+      width: min(1150px, 94%);
+      margin: 25px auto 120px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    .menu-section {
+      background: #121212;
+      border: 1px solid #ffb000;
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 0 18px rgba(255,176,0,.12);
+    }
+    .menu-section h2 {
+      margin: 0 0 14px;
+      color: #ffb000;
+      border-bottom: 1px solid #333;
+      padding-bottom: 10px;
+    }
+    .items {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 12px;
+    }
+    .item {
+      background: #1d1d1d;
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+      border: 1px solid #333;
+    }
+    .item h3 {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.35;
+    }
+    .item p {
+      margin: 5px 0 0;
+      color: #aaa;
+      font-size: 12px;
+    }
+    .item-actions {
+      text-align: right;
+      min-width: 90px;
+    }
+    .item-actions strong {
+      display: block;
+      color: #ffb000;
+      margin-bottom: 8px;
+    }
+    button, .checkout {
+      border: none;
+      background: #25D366;
+      color: #fff;
+      border-radius: 999px;
+      padding: 9px 14px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    button:hover, .checkout:hover { opacity: .9; }
+    .cart {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      width: min(390px, calc(100% - 36px));
+      background: #151515;
+      border: 2px solid #25D366;
+      border-radius: 18px;
+      padding: 15px;
+      box-shadow: 0 0 30px rgba(0,0,0,.6);
+      z-index: 20;
+    }
+    .cart h2 {
+      margin: 0 0 10px;
+      color: #25D366;
+    }
+    #cartItems {
+      max-height: 160px;
+      overflow-y: auto;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+    .cart-row {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid #333;
+      padding: 7px 0;
+      gap: 8px;
+    }
+    .total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 18px;
+      margin: 12px 0;
+      color: #ffb000;
+      font-weight: bold;
+    }
+    .checkout {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      width: 100%;
+    }
+    footer {
+      background: #111;
+      border-top: 1px solid #ffb000;
+      padding: 24px 15px;
+      text-align: center;
+      line-height: 1.8;
+    }
+    .note {
+      width: min(1150px, 94%);
+      margin: 20px auto;
+      padding: 15px;
+      background: #201400;
+      border: 1px solid #ffb000;
+      border-radius: 14px;
+      color: #ffe4a3;
+    }
+    @media (min-width: 900px) {
+      .container {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>THE ROOFTOP ARENA</h1>
+    <p>Rooftop Cafe • Gaming Lounge • Private Theatre</p>
+  </header>
+
+  <div class="hero-offer">🔥 30% OFF on orders above ₹499 | PS & Theatre offers valid with compulsory food order</div>
+
+  <div class="note">
+    <strong>Important:</strong> Restaurant offers valid on minimum ₹500 order. PS Game offer and Theatre offer valid for compulsory food order.
+  </div>
+
+  <main class="container">
+    
+    <section class="menu-section">
+      <h2>COMBO</h2>
+      <div class="items">
+        
+        <div class="item">
+          <div>
+            <h3>Sandwich/Burger/Maggie + French Fries + Cold Drink</h3>
+            <p>COMBO</p>
+          </div>
+          <div class="item-actions">
+            <strong>₹129</strong>
+            <button onclick="addToCart('Sandwich/Burger/Maggie + French Fries + Cold Drink', 129)">Add +</button>
+          </div>
+        </div>
+        
+        <div class="item">
+          <div>
+            <h3>Pizza / Rice / Noodles + French Fries + Cold Drink/Shake</h3>
+            <p>COMBO</p>
+          </div>
+          <div class="item-actions">
+            <strong>₹249</strong>
+            <button onclick="addToCart('Pizza / Rice / Noodles + French Fries + Cold Drink/Shake', 249)">Add +</button>
+          </div>
+        </div>
+        
+        <div class="item">
+          <div>
+            <h3>Veg Rice / Noodles + Paneer Gravy</h3>
+            <p>COMBO</p>
+          </div>
+          <div class="item-actions">
+            <strong>₹249</strong>
+            <button onclick="addToCart('Veg Rice / Noodles + Paneer Gravy', 249)">Add +</button>
+          </div>
+        </div>
+        
+        <div class="item">
+          <div>
+            <h3>Pizza + French Fries + Cold Drink</h3>
+            <p>COMBO</p>
+          </div>
+          <div class="item-actions">
+            <strong>₹199</strong>
+            <button onclick="addToCart('Pizza + French Fries + Cold Drink', 199)">Add +</button>
+          </div>
+        </div>
+        
+        <div class="item">
+          <div>
+            <h3>Onion Pakoda / Paneer Pakoda + Cold Drink / Mocktail</h3>
+            <p>COMBO</p>
+          </div>
+          <div class="item-actions">
+            <strong>₹199</strong>
+            <button onclick="addToCart('Onion Pakoda / Paneer Pakoda + Cold Drink / Mocktail', 199)">Add +</button>
+          </div>
+        </div>
+        
+      </div>
+    </section>
+    
+    <section class="menu-section">
+      <h2>NOODLES</h2>
+      <div class="items">
+        
+        <div class="item">
+          <div>
+            <h3>Veg Noodles</h3>
+            <p>NOODLES</p>
+          </div>
+          <div class="item-actions">
+            <strong>₹149</strong>
+            <button onclick="addToCart('Veg Noodles', 149)">Add +</button>
+          </div>
+        </div>
+        
+        <div class="item">
+          <div>
+            <h3>Paneer Noodles</h3>
+            <p>NOODLES</p>
+          </div>
+          <div class="item-actions">
+            <strong>₹189</strong>
+            <button onclick="addToCart('Paneer Noodles', 189)">Add +</button>
+          </div>
+        </div>
+        
+        <div class="item">
+          <div>
+            <h3>Garlic Noodles</h3>
+            <p>NOODLES</p>
+          </div>
+          <div class="item-actions">
+            <strong>₹159</strong>
+            <button onclick="addToCart('Garlic Noodles', 159)">Add +</button>
+          </div>
+        </div>
+        
+        <div class="item">
+          <div>
+            <h3>Bangkok Noodles</h3>
+            <p>NOODLES</p>
+          </div>
+          <div class="item-actions">
+            <strong>₹159</strong>
+            <button onclick="addToCart('Bangkok Noodles', 159)">Add +</button>
+          </div>
+        </div>
+        
+        <div class="item">
+          <div>
+            <h3>Hakka Noodles</h3>
+            <p>NOODLES</p>
+          </div>
+          <div class="item-actions">
+            <strong>₹159</strong>
+            <button onclick="addToCart('Hakka Noodles', 159)">Add +</button>
+          </div>
+        </div>
+        
+      </div>
+    </section>
+    
+    <section class="menu-section">
+      <h2>RICE</h2>
+      <div class="items">
+        
+        <div class="item">
+          <div>
+            <h3>Veg Rice</h3>
+            <p>RICE</p>
+          </div>
+          <div class="item-actions">
+            <strong>₹149</strong>
+            <button onclick="addToCart('Veg Rice', 149)">Add +</button>
+          </div>
+        </div>
+        
+        <div class="item">
+          <div>
+            <h3>Paneer Rice</h3>
+            <p>RICE</p>
+          </div>
+          <div class="item-actions">
+            <strong>₹189</strong>
+            <button onclick="addToCart('Paneer Rice', 189)">Add +</button>
+          </div>
+        </div>
+        
+        <div class="item">
+          <div>
+            <h3>Rizwan Rice</h3>
+            <p>RICE</p>
+          </div>
+          <div class="item-actions">
+            <strong>₹159</strong>
+            <button onclick="addToCart('Rizwan Rice', 159)">Add +</button>
+          </div>
+        </div>
+        
+        <div class="item">
+          <div>
+            <h3>Mix Veg Rice</h3>
+            <p>RICE</p>
+          </div>
+          <div class="item-actions">
+            <strong>₹199</strong>
+            <button onclick="addToCart('Mix Veg Rice', 199)">Add +</button>
+          </div>
+        </div>
+        
+        <div class="item">
+          <div>
+            <h3>Egg Rice</h3>
+            <p>RICE</p>
+          </div>
+          <div class="item-actions">
+            <strong>₹179</strong>
+            <button onclick="addToCart('Egg Rice', 179)">Add +</button>
+          </div>
+        </div>
+        
+      </div>
+    </section>
+    
+    <section class="menu-section">
+      <h2>FRIES &amp; SNACKS</h2>
+      <div class="items">
+        
+        <div class="item">
+          <div>
+            <h3>French Fries</h3>
+            <p>FRIES &amp; SNACKS</p>
+          </div>
+          <div class="item-actions">
+            <strong>₹99</strong>
+            <button onclick="addToCart('French Fries', 99)">Add +</button>
+          </div>
+        </div>
+        
+        <div class="item">
+          <div>
+            <h3>Peri Peri Fries</h3>
+            <p>FRIES &amp; SNACKS</p>
+          </div>
+          <div class="item-actions">
+            <strong>₹129</strong>
+            <button onclick="addToCart('Peri Peri Fries', 129)">Add +</button>
+          </div>
+        </div>
+        
+        <div class="item">
+          <div>
+            <h3>Baby Corn Crispy</h3>
+            <p>FRIES &amp; SNACKS</p>
+          </div>
+          <div class="item-actions">
+            <strong>₹249</strong>
+            <button onclick="addToCart('Baby Corn Crispy', 249)">Add +</button>
+          </div>
+        </div>
+        
+        <div class="item">
+          <div>
+            <h3>Honey Chilli Potato</h3>
+            <p>FRIES &amp; SNACKS</p>
+          </div>
+          <div class="item-actions">
+            <strong>₹249</strong>
+            <button onclick="addToCart('Honey Chilli Potato', 249)">Add +</button>
+          </div>
+        </div>
+        
+        <div class="item">
+          <div>
+            <h3>Paneer Chilly Dry/Gravy</h3>
+            <p>FRIES &amp; SNACKS</p>
+          </div>
+          <div class="item-actions">
+            <strong>₹219</strong>
+            <button onclick="addToCart('Paneer Chilly Dry/Gravy', 219)">Add +</button>
+          </div>
+        </div>
+        
+        <div class="item">
+          <div>
+            <h3>Onion Pakoda</h3>
+            <p>FRIES &amp; SNACKS</p>
+          </div>
+          <div class="item-actions">
+            <strong>₹99</strong>
+            <button onclick="addToCart('Onion Pakoda', 99)">Add +</button>
+          </div>
+        </div>
+        
+        <div class="item">
+          <div>
+            <h3>Paneer Pakoda</h3>
+            <p>FRIES &amp; SNACKS</p>
+          </div>
+          <div class="item-actions">
+            <strong>₹149</strong>
+            <button onclick="addToCart('Paneer Pakoda', 149)">Add +</button>
+          </div>
+        </div>
+        
+      </div>
+    </section>
+    
+    <section class="menu-section">
+      <h2>SANDWICH</h2>
+      <div class="items">
+        
+        <div class="item">
+          <div>
+            <h3>Veg Sandwich</h3>
+            <p>SANDWICH</p>
+          </div>
+          <div class="item-actions">
+            <strong>₹70</strong>
+            <button onclick="addToCart('Veg Sandwich', 70)">Add +</button>
+          </div>
+        </div>
+        
+        <div class="item">
+          <div>
+            <h3>Paneer Sandwich</h3>
+            <p>SANDWICH</p>
+          </div>
+          <div class="item-actions">
+            <strong>₹99</strong>
+            <button onclick="addToCart('Paneer Sandwich', 99)">Add +</button>
+          </div>
+        </div>
+        
+        <div class="item">
+          <div>
+            <h3>Masala Sandwich</h3>
+            <p>SANDWICH</p>
+          </div>
+          <div class="item-actions">
+            <strong>₹109</strong>
+            <button onclick="addToCart('Masala Sandwich', 109)">Add +</button>
+          </div>
+        </div>
+        
+        <div class="item">
+          <div>
+            <h3>Paneer Patiala Sandwich</h3>
+            <p>SANDWICH</p>
+          </div>
+          <div class="item-actions">
+            <strong>₹169</strong>
+            <button onclick="addToCart('Paneer Patiala Sandwich', 169)">Add +</button>
+          </div>
+        </div>
+        
+        <div class="item">
+          <div>
+            <h3>Club Sandwich</h3>
+            <p>SANDWICH</p>
+          </div>
+          <div class="item-actions">
+            <strong>₹160</strong>
+            <button onclick="addToCart('Club Sandwich', 160)">Add +</button>
+          </div>
+        </div>
+        
+      </div>
+    </section>
+    
+    <section class="menu-section">
+      <h2>BURGER</h2>
+      <div class="items">
+        
+        <div class="item">
+          <div>
+            <h3>Veg Burger</h3>
+            <p>BURGER</p>
+          </div>
+          <div class="item-actions">
+            <strong>₹59</strong>
+            <button onclick="addToCart('Veg Burger', 59)">Add +</button>
+          </div>
+        </div>
+        
+        <div class="item">
+          <div>
+            <h3>Cheese Burger</h3>
+            <p>BURGER</p>
+          </div>
+          <div class="item-actions">
+            <strong>₹79</strong>
+            <button onclick="addToCart('Cheese Burger', 79)">Add +</button>
+          </div>
+        </div>
+        
+        <div class="item">
+          <div>
+            <h3>Loaded Burger</h3>
+            <p>BURGER</p>
+          </div>
+          <div class="item-actions">
+            <strong>₹99</strong>
+            <button onclick="addToCart('Loaded Burger', 99)">Add +</button>
+          </div>
+        </div>
+        
+        <div class="item">
+          <div>
+            <h3>Paneer Burger</h3>
+            <p>BURGER</p>
+          </div>
+          <div class="item-actions">
+            <strong>₹79</strong>
+            <button onclick="addToCart('Paneer Burger', 79)">Add +</button>
+          </div>
+        </div>
+        
+      </div>
+    </section>
+    
+    <section class="menu-section">
+      <h2>SHAKES</h2>
+      <div class="items">
+        
+        <div class="item">
+          <div>
+            <h3>Banana Shake</h3>
+            <p>SHAKES</p>
+          </div>
+          <div class="item-actions">
+            <strong>₹99</strong>
+            <button onclick="addToCart('Banana Shake', 99)">Add +</button>
+          </div>
+        </div>
+        
+        <div class="item">
+          <div>
+            <h3>Chocolate Shake</h3>
+            <p>SHAKES</p>
+          </div>
+          <div class="item-actions">
+            <strong>₹119</strong>
+            <button onclick="addToCart('Chocolate Shake', 119)">Add +</button>
+          </div>
+        </div>
+        
+        <div class="item">
+          <div>
+            <h3>Cold Coffee</h3>
+            <p>SHAKES</p>
+          </div>
+          <div class="item-actions">
+            <strong>₹99</strong>
+            <button onclick="addToCart('Cold Coffee', 99)">Add +</button>
+          </div>
+        </div>
+        
+        <div class="item">
+          <div>
+            <h3>Oreo Shake</h3>
+            <p>SHAKES</p>
+          </div>
+          <div class="item-actions">
+            <strong>₹129</strong>
+            <button onclick="addToCart('Oreo Shake', 129)">Add +</button>
+          </div>
+        </div>
+        
+        <div class="item">
+          <div>
+            <h3>Mango Shake</h3>
+            <p>SHAKES</p>
+          </div>
+          <div class="item-actions">
+            <strong>₹99</strong>
+            <button onclick="addToCart('Mango Shake', 99)">Add +</button>
+          </div>
+        </div>
+        
+        <div class="item">
+          <div>
+            <h3>Pineapple Shake</h3>
+            <p>SHAKES</p>
+          </div>
+          <div class="item-actions">
+            <strong>₹119</strong>
+            <button onclick="addToCart('Pineapple Shake', 119)">Add +</button>
+          </div>
+        </div>
+        
+      </div>
+    </section>
+    
+    <section class="menu-section">
+      <h2>MAGGIE</h2>
+      <div class="items">
+        
+        <div class="item">
+          <div>
+            <h3>Veg Maggie</h3>
+            <p>MAGGIE</p>
+          </div>
+          <div class="item-actions">
+            <strong>₹49</strong>
+            <button onclick="addToCart('Veg Maggie', 49)">Add +</button>
+          </div>
+        </div>
+        
+        <div class="item">
+          <div>
+            <h3>Paneer Maggie</h3>
+            <p>MAGGIE</p>
+          </div>
+          <div class="item-actions">
+            <strong>₹99</strong>
+            <button onclick="addToCart('Paneer Maggie', 99)">Add +</button>
+          </div>
+        </div>
+        
+        <div class="item">
+          <div>
+            <h3>Paneer Cheese Maggie</h3>
+            <p>MAGGIE</p>
+          </div>
+          <div class="item-actions">
+            <strong>₹129</strong>
+            <button onclick="addToCart('Paneer Cheese Maggie', 129)">Add +</button>
+          </div>
+        </div>
+        
+      </div>
+    </section>
+    
+    <section class="menu-section">
+      <h2>PIZZA</h2>
+      <div class="items">
+        
+        <div class="item">
+          <div>
+            <h3>Margherita Small</h3>
+            <p>PIZZA</p>
+          </div>
+          <div class="item-actions">
+            <strong>₹99</strong>
+            <button onclick="addToCart('Margherita Small', 99)">Add +</button>
+          </div>
+        </div>
+        
+        <div class="item">
+          <div>
+            <h3>Margherita Medium</h3>
+            <p>PIZZA</p>
+          </div>
+          <div class="item-actions">
+            <strong>₹149</strong>
+            <button onclick="addToCart('Margherita Medium', 149)">Add +</button>
+          </div>
+        </div>
+        
+        <div class="item">
+          <div>
+            <h3>Margherita Large</h3>
+            <p>PIZZA</p>
+          </div>
+          <div class="item-actions">
+            <strong>₹199</strong>
+            <button onclick="addToCart('Margherita Large', 199)">Add +</button>
+          </div>
+        </div>
+        
+        <div class="item">
+          <div>
+            <h3>Paneer Pizza Small</h3>
+            <p>PIZZA</p>
+          </div>
+          <div class="item-actions">
+            <strong>₹99</strong>
+            <button onclick="addToCart('Paneer Pizza Small', 99)">Add +</button>
+          </div>
+        </div>
+        
+        <div class="item">
+          <div>
+            <h3>Paneer Pizza Medium</h3>
+            <p>PIZZA</p>
+          </div>
+          <div class="item-actions">
+            <strong>₹149</strong>
+            <button onclick="addToCart('Paneer Pizza Medium', 149)">Add +</button>
+          </div>
+        </div>
+        
+        <div class="item">
+          <div>
+            <h3>Paneer Pizza Large</h3>
+            <p>PIZZA</p>
+          </div>
+          <div class="item-actions">
+            <strong>₹199</strong>
+            <button onclick="addToCart('Paneer Pizza Large', 199)">Add +</button>
+          </div>
+        </div>
+        
+        <div class="item">
+          <div>
+            <h3>Vegie Farm Pizza</h3>
+            <p>PIZZA</p>
+          </div>
+          <div class="item-actions">
+            <strong>₹129</strong>
+            <button onclick="addToCart('Vegie Farm Pizza', 129)">Add +</button>
+          </div>
+        </div>
+        
+        <div class="item">
+          <div>
+            <h3>Rooftop Arena Special Pizza</h3>
+            <p>PIZZA</p>
+          </div>
+          <div class="item-actions">
+            <strong>₹249</strong>
+            <button onclick="addToCart('Rooftop Arena Special Pizza', 249)">Add +</button>
+          </div>
+        </div>
+        
+      </div>
+    </section>
+    
+    <section class="menu-section">
+      <h2>MOJITO</h2>
+      <div class="items">
+        
+        <div class="item">
+          <div>
+            <h3>Lemon Mojito</h3>
+            <p>MOJITO</p>
+          </div>
+          <div class="item-actions">
+            <strong>₹99</strong>
+            <button onclick="addToCart('Lemon Mojito', 99)">Add +</button>
+          </div>
+        </div>
+        
+        <div class="item">
+          <div>
+            <h3>Blue Lagoon</h3>
+            <p>MOJITO</p>
+          </div>
+          <div class="item-actions">
+            <strong>₹189</strong>
+            <button onclick="addToCart('Blue Lagoon', 189)">Add +</button>
+          </div>
+        </div>
+        
+        <div class="item">
+          <div>
+            <h3>Mojito Masala Soda</h3>
+            <p>MOJITO</p>
+          </div>
+          <div class="item-actions">
+            <strong>₹119</strong>
+            <button onclick="addToCart('Mojito Masala Soda', 119)">Add +</button>
+          </div>
+        </div>
+        
+      </div>
+    </section>
+    
+    <section class="menu-section">
+      <h2>SOFT DRINKS</h2>
+      <div class="items">
+        
+        <div class="item">
+          <div>
+            <h3>Cold Drinks</h3>
+            <p>SOFT DRINKS</p>
+          </div>
+          <div class="item-actions">
+            <strong>₹49</strong>
+            <button onclick="addToCart('Cold Drinks', 49)">Add +</button>
+          </div>
+        </div>
+        
+        <div class="item">
+          <div>
+            <h3>Energy Drink</h3>
+            <p>SOFT DRINKS</p>
+          </div>
+          <div class="item-actions">
+            <strong>₹99</strong>
+            <button onclick="addToCart('Energy Drink', 99)">Add +</button>
+          </div>
+        </div>
+        
+        <div class="item">
+          <div>
+            <h3>Water Bottle 500ML</h3>
+            <p>SOFT DRINKS</p>
+          </div>
+          <div class="item-actions">
+            <strong>₹20</strong>
+            <button onclick="addToCart('Water Bottle 500ML', 20)">Add +</button>
+          </div>
+        </div>
+        
+      </div>
+    </section>
+    
+    <section class="menu-section">
+      <h2>GAMING &amp; THEATRE</h2>
+      <div class="items">
+        
+        <div class="item">
+          <div>
+            <h3>PS Game - 1 Hour</h3>
+            <p>GAMING &amp; THEATRE</p>
+          </div>
+          <div class="item-actions">
+            <strong>₹100</strong>
+            <button onclick="addToCart('PS Game - 1 Hour', 100)">Add +</button>
+          </div>
+        </div>
+        
+        <div class="item">
+          <div>
+            <h3>Steering Wheel - 1 Hour</h3>
+            <p>GAMING &amp; THEATRE</p>
+          </div>
+          <div class="item-actions">
+            <strong>₹150</strong>
+            <button onclick="addToCart('Steering Wheel - 1 Hour', 150)">Add +</button>
+          </div>
+        </div>
+        
+        <div class="item">
+          <div>
+            <h3>Private Theatre Couple - 3 Hours</h3>
+            <p>GAMING &amp; THEATRE</p>
+          </div>
+          <div class="item-actions">
+            <strong>₹2500</strong>
+            <button onclick="addToCart('Private Theatre Couple - 3 Hours', 2500)">Add +</button>
+          </div>
+        </div>
+        
+        <div class="item">
+          <div>
+            <h3>Private Theatre Group Max 6 People - 3 Hours</h3>
+            <p>GAMING &amp; THEATRE</p>
+          </div>
+          <div class="item-actions">
+            <strong>₹3500</strong>
+            <button onclick="addToCart('Private Theatre Group Max 6 People - 3 Hours', 3500)">Add +</button>
+          </div>
+        </div>
+        
+      </div>
+    </section>
+    
+    <section class="menu-section">
+      <h2>GAMING + FOOD COMBOS</h2>
+      <div class="items">
+        
+        <div class="item">
+          <div>
+            <h3>Gamer Combo - 1 Person</h3>
+            <p>GAMING + FOOD COMBOS</p>
+          </div>
+          <div class="item-actions">
+            <strong>₹199</strong>
+            <button onclick="addToCart('Gamer Combo - 1 Person', 199)">Add +</button>
+          </div>
+        </div>
+        
+        <div class="item">
+          <div>
+            <h3>Duo Gaming Combo - 2 Person</h3>
+            <p>GAMING + FOOD COMBOS</p>
+          </div>
+          <div class="item-actions">
+            <strong>₹299</strong>
+            <button onclick="addToCart('Duo Gaming Combo - 2 Person', 299)">Add +</button>
+          </div>
+        </div>
+        
+        <div class="item">
+          <div>
+            <h3>Squad Combo</h3>
+            <p>GAMING + FOOD COMBOS</p>
+          </div>
+          <div class="item-actions">
+            <strong>₹499</strong>
+            <button onclick="addToCart('Squad Combo', 499)">Add +</button>
+          </div>
+        </div>
+        
+      </div>
+    </section>
+    
+    <section class="menu-section">
+      <h2>PRIVATE THEATRE COMBOS</h2>
+      <div class="items">
+        
+        <div class="item">
+          <div>
+            <h3>Netflix &amp; Chill Combo - Couple</h3>
+            <p>PRIVATE THEATRE COMBOS</p>
+          </div>
+          <div class="item-actions">
+            <strong>₹999</strong>
+            <button onclick="addToCart('Netflix &amp; Chill Combo - Couple', 999)">Add +</button>
+          </div>
+        </div>
+        
+        <div class="item">
+          <div>
+            <h3>Birthday Special Combo - 2 Hours</h3>
+            <p>PRIVATE THEATRE COMBOS</p>
+          </div>
+          <div class="item-actions">
+            <strong>₹1999</strong>
+            <button onclick="addToCart('Birthday Special Combo - 2 Hours', 1999)">Add +</button>
+          </div>
+        </div>
+        
+        <div class="item">
+          <div>
+            <h3>Movie Night Combo - Couples</h3>
+            <p>PRIVATE THEATRE COMBOS</p>
+          </div>
+          <div class="item-actions">
+            <strong>₹2000</strong>
+            <button onclick="addToCart('Movie Night Combo - Couples', 2000)">Add +</button>
+          </div>
+        </div>
+        
+        <div class="item">
+          <div>
+            <h3>Movie Night Combo - Group Max 6 People</h3>
+            <p>PRIVATE THEATRE COMBOS</p>
+          </div>
+          <div class="item-actions">
+            <strong>₹3000</strong>
+            <button onclick="addToCart('Movie Night Combo - Group Max 6 People', 3000)">Add +</button>
+          </div>
+        </div>
+        
+      </div>
+    </section>
+    
+    <section class="menu-section">
+      <h2>STUDENT OFFERS</h2>
+      <div class="items">
+        
+        <div class="item">
+          <div>
+            <h3>Student Power Combo</h3>
+            <p>STUDENT OFFERS</p>
+          </div>
+          <div class="item-actions">
+            <strong>₹99</strong>
+            <button onclick="addToCart('Student Power Combo', 99)">Add +</button>
+          </div>
+        </div>
+        
+        <div class="item">
+          <div>
+            <h3>After Coaching Combo</h3>
+            <p>STUDENT OFFERS</p>
+          </div>
+          <div class="item-actions">
+            <strong>₹129</strong>
+            <button onclick="addToCart('After Coaching Combo', 129)">Add +</button>
+          </div>
+        </div>
+        
+        <div class="item">
+          <div>
+            <h3>Exam Break Combo</h3>
+            <p>STUDENT OFFERS</p>
+          </div>
+          <div class="item-actions">
+            <strong>₹179</strong>
+            <button onclick="addToCart('Exam Break Combo', 179)">Add +</button>
+          </div>
+        </div>
+        
+      </div>
+    </section>
+    
+    <section class="menu-section">
+      <h2>DAILY SPECIAL OFFERS</h2>
+      <div class="items">
+        
+        <div class="item">
+          <div>
+            <h3>Buy 1 Pizza Get 1 Cold Drink Free</h3>
+            <p>DAILY SPECIAL OFFERS</p>
+          </div>
+          <div class="item-actions">
+            <strong>Offer</strong>
+            <button onclick="addToCart('Buy 1 Pizza Get 1 Cold Drink Free', 0)">Add +</button>
+          </div>
+        </div>
+        
+        <div class="item">
+          <div>
+            <h3>1 Hr Gaming 4 Person</h3>
+            <p>DAILY SPECIAL OFFERS</p>
+          </div>
+          <div class="item-actions">
+            <strong>₹249</strong>
+            <button onclick="addToCart('1 Hr Gaming 4 Person', 249)">Add +</button>
+          </div>
+        </div>
+        
+        <div class="item">
+          <div>
+            <h3>Flat 30% Off on Couple Combos</h3>
+            <p>DAILY SPECIAL OFFERS</p>
+          </div>
+          <div class="item-actions">
+            <strong>Offer</strong>
+            <button onclick="addToCart('Flat 30% Off on Couple Combos', 0)">Add +</button>
+          </div>
+        </div>
+        
+        <div class="item">
+          <div>
+            <h3>30% Off on Orders Above ₹499</h3>
+            <p>DAILY SPECIAL OFFERS</p>
+          </div>
+          <div class="item-actions">
+            <strong>Offer</strong>
+            <button onclick="addToCart('30% Off on Orders Above ₹499', 0)">Add +</button>
+          </div>
+        </div>
+        
+        <div class="item">
+          <div>
+            <h3>Today Family Combo</h3>
+            <p>DAILY SPECIAL OFFERS</p>
+          </div>
+          <div class="item-actions">
+            <strong>₹799</strong>
+            <button onclick="addToCart('Today Family Combo', 799)">Add +</button>
+          </div>
+        </div>
+        
+      </div>
+    </section>
+    
+  </main>
+
+  <div class="cart">
+    <h2>🛒 Your Cart</h2>
+    <div id="cartItems">No items added yet.</div>
+    <div class="total"><span>Total</span><span id="total">₹0</span></div>
+    <a class="checkout" href="#" onclick="sendWhatsApp()">Order on WhatsApp</a>
+  </div>
+
+  <footer>
+    <strong>📍 THE ROOFTOP ARENA</strong><br>
+    Bhojubeer Panchkoshi Road, Varanasi<br>
+    📞 6386889752 | 6393568798<br>
+    📸 Instagram: @rooftoparena.vns
+  </footer>
+
+  <script>
+    let cart = [];
+
+    function addToCart(name, price) {
+      const existing = cart.find(item => item.name === name);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ name, price, qty: 1 });
+      }
+      renderCart();
+    }
+
+    function removeItem(index) {
+      cart.splice(index, 1);
+      renderCart();
+    }
+
+    function renderCart() {
+      const cartItems = document.getElementById("cartItems");
+      const totalBox = document.getElementById("total");
+
+      if (cart.length === 0) {
+        cartItems.innerHTML = "No items added yet.";
+        totalBox.innerText = "₹0";
+        return;
+      }
+
+      let total = 0;
+      cartItems.innerHTML = cart.map((item, index) => {
+        total += item.price * item.qty;
+        return `
+          <div class="cart-row">
+            <span>${item.qty} x ${item.name}</span>
+            <span>₹${item.price * item.qty} <button style="padding:2px 7px;background:#d33" onclick="removeItem(${index})">x</button></span>
+          </div>
+        `;
+      }).join("");
+
+      totalBox.innerText = "₹" + total;
+    }
+
+    function sendWhatsApp() {
+      if (cart.length === 0) {
+        alert("Please add items to cart first.");
+        return;
+      }
+
+      let total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      let message = "New Order - THE ROOFTOP ARENA%0A%0A";
+      message += "Name:%0ATable/Address:%0A%0A";
+      message += "Order:%0A";
+
+      cart.forEach(item => {
+        message += `${item.name} x ${item.qty} = ₹${item.price * item.qty}%0A`;
+      });
+
+      message += `%0ATotal: ₹${total}%0A%0APlease confirm my order.`;
+
+      window.open("https://wa.me/message/CZDFZRZBV66HK1?text=" + message, "_blank");
+    }
+  </script>
+</body>
+</html>
